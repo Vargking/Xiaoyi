@@ -1,0 +1,176 @@
+/* 所有图形均来自本页的 Canvas / SVG。系统字体，无字体网络请求。 */
+:root {
+  color-scheme:dark;
+  --gold:#ffe4a9; --ink:#fffaf3; --muted:#d4d7f4; --faint:#a6accd;
+  --glass:linear-gradient(123deg,rgba(96,102,162,.26),rgba(43,47,94,.28) 50%,rgba(94,96,137,.19));
+  --glass-edge:rgba(221,224,255,.22); --rule:rgba(212,220,255,.21);
+  --pad:clamp(24px,4.8vw,104px); --copy-shadow:0 2px 14px #15143977;
+  --end:#080f26; --top:#0d1234;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+:root.dawn {
+  color-scheme:light; --ink:#303456; --muted:#424965; --gold:#8b482d; --faint:#dae3fb;
+  --glass:linear-gradient(122deg,#fffffff2,#f5f4ffdc 68%,#e4efffe8); --glass-edge:#fffd; --rule:#6870954d;
+  --copy-shadow:0 2px 14px #fff8ee70; --end:#233858; --top:#83b5de;
+}
+* {box-sizing:border-box}
+html,body,h1,h2,p {margin:0}
+body {background:var(--end);color:var(--ink)}
+button {font:inherit;border:0;background:none;color:inherit;padding:0;display:block;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible {outline:2px solid var(--gold);outline-offset:6px}
+[hidden], .symbols {display:none!important}
+svg {display:block;flex:none}
+.icon {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.home {
+  width:100%; min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;isolation:isolate;position:relative;overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  background:linear-gradient(to bottom,var(--top),#494e89 40%,#ffb59b 63%,var(--end) 90%);
+}
+.landscape,.landscape canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.landscape {z-index:-1}
+.topbar {display:flex;justify-content:space-between;align-items:center;position:absolute;left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right));top:calc(clamp(22px,4.2vh,55px) + env(safe-area-inset-top));z-index:2;pointer-events:none}
+.signature {width:106px;filter:drop-shadow(0 2px 6px #0e154533)}
+.actions {display:flex;gap:14px;pointer-events:auto}
+.round {border-radius:50%;background:#e6ecff0d;box-shadow:inset 0 0 0 1px var(--glass-edge);width:44px;height:44px;display:grid;place-items:center;transition:transform .25s,background .25s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dawn .round {background:#ffffff33;box-shadow:inset 0 0 0 1px #ffffff85}
+.round:active {transform:scale(.9)}
+.dawn .sun,html:not(.dawn) .moon,.playing,[aria-pressed=true] .note {display:none}
+[aria-pressed=true] .playing {display:flex;align-items:center;gap:2px;height:20px}
+.playing i {background:var(--gold);width:2px;border-radius:2px;height:100%;animation:sound .8s ease-in-out infinite alternate}
+.playing i:nth-child(2){animation-delay:-.5s}.playing i:nth-child(3){animation-delay:-.35s}.playing i:nth-child(4){animation-delay:-1.1s}.playing i:nth-child(5){animation-delay:-.7s}
+@keyframes sound {0%,20%{transform:scaleY(.2)}100%{transform:scaleY(1)}}
+main {flex:auto;display:flex;align-items:center;flex-direction:column;justify-content:center}
+.profile {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:clamp(92px,12.5vh,170px);text-shadow:var(--copy-shadow);flex:1 0 auto;z-index:1}
+.portrait {width:clamp(134px,18.6vh,200px);border-radius:50%;box-shadow:0 14px 50px #060d334d,0 0 40px #aab3ff22;position:relative;transition:transform .4s}
+.portrait img {border-radius:50%;display:block;width:100%;height:auto;border:3px solid #fffbf1;aspect-ratio:1;object-fit:cover}
+.circlet {position:absolute;left:-6%;top:-6%;width:112%;color:#fff5d4d9;fill:#ffefbb;filter:drop-shadow(0 0 3px #ffe29988);overflow:visible;pointer-events:none}
+#hat {position:absolute;width:77%;left:-14%;top:-25%;transform:rotate(-29deg);pointer-events:none;filter:drop-shadow(0 3px 3px #3113254d)}
+h1 {font-size:clamp(36px,5.25vh,54px);line-height:1.24;letter-spacing:.085em;padding-left:.085em;font-weight:650;margin-top:clamp(22px,3.4vh,42px)}
+h1 span {display:inline-block;font-family:Arial,sans-serif;font-weight:600;letter-spacing:.035em;margin-left:.08em}
+.birthday {color:var(--gold);display:flex;align-items:center;gap:13px;margin-top:12px;text-shadow:0 2px 8px #14194e44;font:500 16px/1.2 Arial,sans-serif;letter-spacing:.215em;font-variant-numeric:tabular-nums}
+.birthday time {margin-right:-.215em}
+.birthday i {height:1px;width:44px;background:linear-gradient(90deg,transparent,currentColor);position:relative;opacity:.8}
+.birthday i:after {content:"";background:currentColor;position:absolute;top:-1.5px;right:0;width:4px;height:4px;transform:rotate(45deg)}
+.birthday i:last-child {transform:rotate(180deg)}
+.motto {margin-top:clamp(16px,2.3vh,30px);font-size:clamp(15px,1.94vh,18px);line-height:1.6;font-weight:400;letter-spacing:.13em;padding-left:.13em;color:var(--ink)}
+/* 以岸边定位奶蛙。scene.js 会读取它的位置来绘制岸线。 */
+.shore {position:relative;width:100%;min-height:clamp(138px,20.5vh,250px);flex:.9 0 auto;pointer-events:none}
+#frog {position:absolute;right:14%;bottom:8%;width:clamp(75px,11.8vh,134px);pointer-events:auto;transform-origin:50% 96%;transition:transform .3s;border-radius:50% 50% 28% 28%;z-index:1}
+.buddy {width:100%;overflow:visible;filter:drop-shadow(2px 4px 7px #0b0b2b59);transform-origin:50% 100%}
+.buddy .eye {transform-origin:47px 16px;animation:blink 6s infinite}
+.buddy .frog-body {transform-origin:60px 155px;animation:breathe 4s ease-in-out infinite alternate}
+.jump .buddy {animation:jump .6s ease both}
+.bubble {position:absolute;right:88%;top:-2px;display:block;white-space:nowrap;background:#fffbf0;color:#373050;box-shadow:0 6px 30px #0c102133;padding:11px 17px;border-radius:18px 18px 2px 18px;font-size:14px;visibility:hidden;opacity:0;transform:translateY(8px) scale(.97);transition:all .3s;pointer-events:none}
+.bubble.show {visibility:visible;opacity:1;transform:translateY(0)}
+@keyframes breathe {to{transform:scaleY(.978)}}
+@keyframes blink {0%,51%,55%,100%{transform:scaleY(1)}53%{transform:scaleY(.06)}}
+@keyframes jump {0%,100%{transform:none}15%,83%{transform:scale(1.08,.9)}46%{transform:translateY(-20%) rotate(-7deg)}}
+.panel {
+  width:min(960px,86%); display:grid;grid-template-columns:1fr 1fr 1fr;position:relative;
+  color:var(--ink);text-align:center;align-items:center;font-variant-numeric:tabular-nums;
+  padding:clamp(24px,3.6vh,40px) 12px;
+  background:var(--glass);border:1px solid var(--glass-edge);border-radius:30px;
+  box-shadow:0 16px 55px #04062a25,inset 0 1px 0 #fff1;
+  -webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%);
+}
+.reading {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;white-space:nowrap;position:relative;min-width:0}
+.reading+.reading:before {content:"";position:absolute;left:0;top:6%;height:88%;width:1px;background:linear-gradient(transparent,var(--rule) 22%,var(--rule) 78%,transparent)}
+h2 {font-weight:450;letter-spacing:.115em;line-height:1.4;color:var(--gold);display:flex;align-items:center;gap:9px;font-size:15px}
+h2 .icon {width:19px;height:19px}
+.digits {line-height:1.12;display:flex;justify-content:center;align-items:baseline;font:400 clamp(34px,3.88vw,46px)/1.16 Arial,sans-serif;letter-spacing:.03em}
+.digits small {font:400 .39em/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin-left:.28em}
+.digits small+span {margin-left:.29em}
+.sub {font-size:14px;letter-spacing:.055em;line-height:1.5;color:var(--muted);min-height:1.5em}
+.split {word-spacing:.1em}
+footer {display:flex;align-items:center;justify-content:center;gap:14px;letter-spacing:.07em;color:var(--faint);font-size:12px;line-height:1;padding:clamp(26px,4.9vh,70px) 0 clamp(26px,4.8vh,65px)}
+footer svg {height:13px;fill:#ffe9b0}
+footer span svg {height:10px;display:inline;vertical-align:baseline;margin-left:2px;fill:#f7a9bc}
+footer i {height:1px;width:40px;background:linear-gradient(90deg,transparent,currentColor);opacity:.42}
+footer i:last-child {transform:rotate(180deg)}
+#zoom {border:0;border-radius:22px;box-shadow:0 30px 90px #04051b87;padding:0;max-width:none;max-height:none;overflow:visible;width:min(88vw,78vh,680px);background:transparent}
+#zoom::backdrop {background:#060925c9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#zoom img {width:100%;height:auto;display:block;border-radius:inherit}
+#zoom button {position:absolute;top:10px;right:10px;background:#16162e60;color:white;box-shadow:inset 0 0 0 1px #fff5}
+@media (hover:hover) and (pointer:fine){
+  .round:hover {transform:translateY(-3px);background:#fff3}
+  .portrait:hover {transform:scale(1.04)}
+  #frog:hover {transform:rotate(4deg) scale(1.05)}
+}
+@media (min-width:1750px){#frog{right:19%}}
+@media (max-width:1000px){
+  .panel {width:91%;padding-inline:4px}
+  #frog {right:8%}
+  .sub {font-size:13px;letter-spacing:.015em}
+}
+/* 手机上第一行展示时间及日期；下面等宽两列，避免挤压数字。 */
+@media (max-width:720px){
+  :root {--pad:5.7vw}
+  .topbar {top:calc(20px + env(safe-area-inset-top))}
+  .actions {gap:11px}
+  .round {width:40px;height:40px}.round .icon {width:20px;height:20px}
+  .signature {width:84px}
+  .profile {padding-top:clamp(86px,11.6vh,135px);flex:.75 0 auto}
+  .portrait {width:clamp(115px,16.2vh,160px)}
+  .portrait img {border-width:2.5px}
+  h1 {font-size:clamp(31px,4.3vh,43px);margin-top:clamp(21px,3vh,31px)}
+  .birthday {font-size:14px;gap:10px;margin-top:10px}
+  .birthday i {width:34px}
+  .motto {font-size:clamp(14px,3.6vw,16px);letter-spacing:.085em;margin-top:clamp(14px,2vh,24px)}
+  .shore {min-height:clamp(137px,18.5vh,246px);flex:1 0 auto}
+  #frog {width:clamp(55px,min(15vw,7.5vh),82px);right:9%;bottom:7%}
+  .bubble {padding:8px 12px;font-size:12px;top:12%}
+  .panel {max-width:510px;width:90%;grid-template-columns:1fr 1fr;row-gap:20px;padding:21px 8px 22px;border-radius:24px}
+  .reading {gap:8px}
+  h2 {gap:6px;font-size:13px;letter-spacing:.075em}
+  h2 .icon {width:17px;height:17px}
+  .digits {font-size:clamp(29px,7.9vw,35px);letter-spacing:.02em}
+  .digits small {font-size:.43em}
+  .now {grid-column:1/-1;padding-bottom:19px;display:grid;grid-template-columns:1fr 1fr;column-gap:0;row-gap:4px;align-items:center;justify-items:center}
+  .now:after {content:"";height:1px;position:absolute;bottom:0;left:4%;right:4%;background:linear-gradient(90deg,transparent,var(--rule) 15%,var(--rule) 85%,transparent)}
+  .now .digits {grid-area:1/1/3/2;font-size:clamp(30px,8.2vw,40px);letter-spacing:.03em}
+  .now .sub {grid-column:2}
+  .now h2 {grid-column:2;grid-row:1}
+  .age.reading:before {display:none}
+  .sub {font-size:clamp(11px,3.06vw,14px);letter-spacing:.01em}
+  .split {word-spacing:.02em}
+  footer {font-size:11px;gap:11px;padding:clamp(22px,4.4vh,54px) 0}
+  footer i {width:27px}
+}
+@media (max-width:360px){
+  .panel {width:93%;padding-inline:3px}
+  .sub {font-size:10.5px}
+  .motto {font-size:13px}
+  .actions {gap:7px}
+  .now .digits {font-size:27px}
+  .digits {font-size:26px}
+  .split {word-spacing:0}
+  .signature {width:71px}
+}
+@media (max-height:750px) and (max-width:720px){
+  .profile {padding-top:79px}
+  .topbar {top:calc(14px + env(safe-area-inset-top))}
+  .portrait {width:106px}
+  h1 {font-size:30px;margin-top:19px}
+  .motto {margin-top:12px}
+  footer {padding:22px 0}
+  .shore {min-height:126px}
+  #frog {width:51px}
+  .panel {padding-block:16px;row-gap:14px}
+  .now {padding-bottom:14px}
+  .reading {row-gap:5px}
+}
+@media (max-height:760px) and (min-width:721px){
+  .profile {padding-top:68px}
+  .portrait {width:122px}
+  #frog {width:74px}
+  h1 {font-size:35px;margin-top:20px}
+  .motto {margin-top:13px}
+  .panel {padding-block:22px}
+  .digits {font-size:35px}
+  footer {padding:25px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after {animation:none!important;transition:none!important}
+}
