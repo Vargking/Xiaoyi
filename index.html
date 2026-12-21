@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101435">
+  <meta name="description" content="小意大王66 的个人主页。星光、湖水和一只小奶蛙。">
+  <title>小意大王66 · 个人主页</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23191c48' rx='12'/%3E%3Cpath d='M25 5a15 15 0 1 0 10 19A14 14 0 0 1 25 5M29 7l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z' fill='%23ffe9ad'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <path id="spark" d="M0-10 Q.9-1.5 7.8 0 Q.9 1.5 0 10 Q-.9 1.5-7.8 0 Q-.9-1.5 0-10"/>
+      <g id="cake"><path d="M4 19.5v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 20h20M4 14q2 2.8 4 0 2 2.8 4 0 2 2.8 4 0 2 2.8 4 0M8 9V6.7M16 9V6.7M12 9V5"/><path d="M12 2.1v.4"/></g>
+      <g id="clock"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5v6l3.9 2.2"/></g>
+      <g id="hourglass"><path d="M5.2 3h13.6M5.2 21h13.6M7 3v3c0 3.4 3.3 4.2 4 6-.7 1.8-4 2.6-4 6v3M17 3v3c0 3.4-3.3 4.2-4 6 .7 1.8 4 2.6 4 6v3"/><path d="m9 18.8 3-2.8 3 2.8zM10.2 8l1.8 1.8L13.8 8z" stroke="none" fill="currentColor"/></g>
+    </defs>
+  </svg>
+  <div class="home" id="home">
+    <div class="landscape" aria-hidden="true">
+      <canvas id="lake"></canvas><canvas id="lights"></canvas>
+    </div>
+    <header class="topbar">
+      <svg class="signature" viewBox="0 0 135 60" role="img" aria-label="Xiaoyi">
+        <g stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" fill="none" transform="translate(1 2) rotate(-6 60 30)">
+          <path d="M7 17C8 8 16 5 20 12c4 7 6 35 15 33 5-1 8-6 9-8M3 41C12 34 34 9 47 6c7-2 6 3 2 5"/>
+          <path d="M48 24c-15 21-2 15 12 1M53 16l2-2M67 26c3-7-7-5-13 6-6 12 9 0 16-10-9 16-3 17 9 3M83 26c-1-6-13 6-9 10 5 4 17-16 10-15-4 1-2 14 13 2M99 21c-12 21 0 16 12-1-1 6-15 35-25 31-5-6 16-13 25-18 5-3 8-6 11-10-13 21 2 10 9 2M126 15l2-2"/>
+          <path d="M14 51q39-12 102-9" stroke-width="1.2"/>
+        </g>
+        <use href="#spark" x="81" y="11" fill="var(--gold)"/>
+      </svg>
+      <div class="actions">
+        <button type="button" class="round" id="music" title="播放音乐" aria-label="播放音乐" aria-pressed="false">
+          <svg class="icon note" viewBox="0 0 24 24"><path d="M8.4 16.8V6L20 3.6v11M8.4 9.2 20 6.8"/><ellipse cx="5.65" cy="17.8" rx="2.9" ry="2.2" transform="rotate(-18 5.65 17.8)"/><ellipse cx="17.25" cy="15.4" rx="2.9" ry="2.2" transform="rotate(-18 17.25 15.4)"/></svg>
+          <span class="playing" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="round" id="theme" title="切换到晨曦" aria-label="切换到晨曦">
+          <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5"/></svg>
+          <svg class="icon moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/><path d="M17 3v6M14 6h6"/></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="profile" aria-labelledby="name">
+        <button type="button" class="portrait" id="portrait" aria-label="查看小意大王66 的头像" aria-haspopup="dialog">
+          <img width="1080" height="1080" src="avatar.jpg" alt="小意大王66 的头像" fetchpriority="high">
+          <svg class="circlet" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="77.5" stroke="currentColor" stroke-width=".85" fill="none"/><use href="#spark" x="148" y="43"/><use href="#spark" transform="translate(22 132) scale(.73)"/><circle cx="153" cy="58" r="1.6"/></svg>
+          <svg id="hat" hidden viewBox="0 0 150 103" aria-hidden="true">
+            <defs>
+              <linearGradient id="velvet" x1="0" y1=".4" x2=".94" y2=".8"><stop stop-color="#9f1835"/><stop offset=".24" stop-color="#ff5a59"/><stop offset=".55" stop-color="#e72843"/><stop offset=".81" stop-color="#c71b32"/><stop offset="1" stop-color="#8d152e"/></linearGradient>
+              <linearGradient id="wool" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".56" stop-color="#fff9eb"/><stop offset="1" stop-color="#e2ced0"/></linearGradient>
+              <radialGradient id="pom" cx=".35" cy=".3" r=".67"><stop stop-color="#fff"/><stop offset=".75" stop-color="#fff5e0"/><stop offset="1" stop-color="#dfccd1"/></radialGradient>
+            </defs>
+            <path fill="url(#velvet)" d="M10 74Q17 29 51 10C69-1 93 5 105 9Q127 15 136 46L120 51Q108 37 90 35Q103 47 107 72Z"/>
+            <path d="M82 20q-9 13 12 26l-4-11q12-1 29 13Q104 20 82 20" fill="#810f30" opacity=".44"/>
+            <path fill="#ffac80" opacity=".42" d="M31 43Q51 7 77 11 50 15 31 43"/>
+            <g fill="#ffdf8d"><use href="#spark" transform="translate(56 29) scale(.75)"/><use href="#spark" transform="translate(71 44) scale(.43)"/></g>
+            <path fill="url(#wool)" d="M4 78Q-1 69 9 64Q12 57 22 58Q26 53 36 54Q40 50 50 52Q56 49 65 52Q74 50 81 54Q88 52 96 58Q108 56 111 66Q120 70 117 82Q118 94 108 96Q101 101 92 95Q84 96 77 91Q67 93 60 89Q51 92 45 89Q34 93 28 91Q16 97 11 91Q1 91 4 78Z"/>
+            <path fill="url(#pom)" d="M116 59C110 53 113 46 117 43Q117 36 125 36Q129 32 135 37Q143 36 144 44Q151 48 146 56Q148 64 139 66Q134 73 127 68Q119 69 116 59Z"/>
+            <path fill="#216d56" d="M27 71Q20 65 27 52Q28 57 34 56Q33 61 37 61L32 72Q41 61 44 66Q46 69 51 67Q47 73 47 77Q40 75 39 81Z"/>
+            <g fill="#cb2343" stroke="#922438" stroke-width=".7"><circle cx="27" cy="72" r="5.2"/><circle cx="35.8" cy="74" r="5"/><circle cx="29.5" cy="80.2" r="5"/></g>
+            <path d="M24 70l1-1m8 4 1-1m-7 8 1-1" stroke="#fff0ce" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <h1 id="name">小意大王<span>66</span></h1>
+        <div class="birthday"><i></i><time datetime="2005-11-05">2005.11.05</time><i></i></div>
+        <p class="motto" id="motto">哈喽呀~</p>
+      </section>
+      <div class="shore" id="shore">
+        <button type="button" id="frog" aria-label="戳一戳奶蛙" title="戳一戳奶蛙">
+          <span class="bubble" id="bubble" role="status"></span>
+          <svg viewBox="0 0 125 224" class="buddy" aria-hidden="true">
+            <defs>
+              <radialGradient id="skin" cx=".74" cy=".27" r=".8"><stop stop-color="#fff589"/><stop offset=".41" stop-color="#ffda50"/><stop offset=".83" stop-color="#e99c27"/><stop offset=".98" stop-color="#bb6618"/></radialGradient>
+              <linearGradient id="foot" x1=".72" y1="0" x2=".26" y2="1"><stop stop-color="#f9be2e"/><stop offset=".45" stop-color="#e7a528"/><stop offset=".74" stop-color="#af5f1d"/><stop offset="1" stop-color="#533819"/></linearGradient>
+              <linearGradient id="arm" x1=".91" y1=".21" x2=".17" y2=".85"><stop stop-color="#ffe869"/><stop offset=".54" stop-color="#ffca37"/><stop offset=".88" stop-color="#d68d24"/><stop offset="1" stop-color="#774e1c"/></linearGradient>
+              <radialGradient id="belly" cx=".37" cy=".17" r=".77"><stop stop-color="#fff6bd"/><stop offset=".74" stop-color="#ffe295"/><stop offset="1" stop-color="#ffcc5e" stop-opacity="0"/></radialGradient>
+              <radialGradient id="eye" cx=".63" cy=".38" r=".61"><stop stop-color="#f4ffd3"/><stop offset=".58" stop-color="#96c975"/><stop offset="1" stop-color="#5a7838"/></radialGradient>
+              <linearGradient id="glint" x1=".25" y1="0" x2=".6" y2="1"><stop stop-color="#fff9bd"/><stop offset=".38" stop-color="#fff4a8" stop-opacity=".25"/><stop offset="1" stop-color="#ffac47" stop-opacity=".5"/></linearGradient>
+            </defs>
+            <ellipse cx="59" cy="213" rx="55" ry="6" fill="#080923" opacity=".44"/>
+            <path fill="url(#foot)" d="M68 137Q56 167 55 187C55 197 55 197 60 201Q67 209 61 210L21 213Q9 211 17 205C20 202 47 201 44 195Q23 163 26 137Z"/>
+            <path fill="url(#foot)" d="M62 139Q58 160 82 197C89 205 61 206 56 215Q51 224 69 221Q83 226 96 219Q109 214 102 207Q94 201 95 195L101 142Z"/>
+            <path d="M64 213q-5 6-3 8m9-7q-3 4-2 7m-43-16q-5 3-4 7" fill="none" stroke="#432819" stroke-width="1.65"/>
+            <path fill="url(#arm)" d="M33 62Q-9 104 8 118Q22 134 31 83Z"/>
+            <g class="frog-body">
+              <ellipse rx="7.3" ry="8" cx="34" cy="18" fill="url(#eye)"/><ellipse rx="3.5" ry="5.5" cx="30.7" cy="18" fill="#171514"/>
+              <path d="M26 26C27 23 29 23 31 16Q36 .7 54 2C75 2 77 18 88 35Q101 55 112 91C133 146 98 165 68 162C2 162-4 107 26 67Q44 45 27 31Q24 28 26 26Z" fill="url(#skin)" stroke="url(#glint)" stroke-width="1.7"/>
+              <path fill="url(#belly)" d="M30 65C4 91-8 151 63 151Q107 144 80 111C74 88 51 59 30 65"/>
+              <g class="eye"><ellipse cx="47" cy="16" rx="7.9" ry="7.5" fill="url(#eye)"/><ellipse cx="45" cy="16" rx="4.4" ry="4.8" fill="#0b1011"/><circle cx="46" cy="13.7" r="1.15" fill="white"/></g>
+              <path d="M26 27l14 .3q-10 1.4-14 .5Z" fill="#381b19"/>
+              <path d="M77 66Q64 75 67 83L36 112Q72 110 88 92Z" fill="#af621d" opacity=".54"/>
+              <path d="M14 94Q5 96 5 106Q5 115 13 117Q16 116 14 111Q17 110 15 105Q19 104 15 101Q10 101 14 94" fill="#765116"/>
+              <path d="M66 61c-2 6-1 13 0 19-14 3-19 10-27 15-10-7-16-2-11 2l4 3-12 3c-4 1-3 7 2 6l5-1-6 2c-5 2-3 7 2 6l6-2-5 4c-2 5 4 5 10 1l13-5Q92 110 98 79L98 58" fill="url(#arm)"/>
+              <path d="M65 64q0 9 1 16M26 108l5-1m-4 8 5-2" fill="none" stroke="#683410" stroke-width="1.35" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <section class="panel" aria-label="时间与生日">
+        <div class="reading now">
+          <h2><svg class="icon" viewBox="0 0 24 24"><use href="#clock"/></svg>北京时间</h2>
+          <div class="digits"><time id="clockValue">--:--:--</time></div>
+          <div class="sub" id="dateValue">---- 年 -- 月 -- 日</div>
+        </div>
+        <div class="reading age">
+          <h2><svg class="icon" viewBox="0 0 24 24"><use href="#hourglass"/></svg>我的年龄</h2>
+          <div class="digits"><span id="years">--</span><small>岁</small><span id="ageDays">---</span><small>天</small></div>
+          <div class="sub split" id="ageClock">-- 时 -- 分 -- 秒</div>
+        </div>
+        <div class="reading countdown">
+          <h2><svg class="icon" viewBox="0 0 24 24"><use href="#cake"/></svg><span id="birthdayLabel">生日倒计时</span></h2>
+          <div class="digits"><span id="days">---</span><small id="dayUnit">天</small></div>
+          <div class="sub split" id="leftClock">-- 时 -- 分 -- 秒</div>
+        </div>
+      </section>
+    </main>
+    <footer><i></i><span>© <span id="year"></span> 小意大王66</span><svg viewBox="-8 -10 16 20" aria-hidden="true"><use href="#spark"/></svg><span>Made with <svg viewBox="0 0 20 18" aria-label="爱"><path d="M10 17C6 14 0 9 0 5C0-.5 7-2 10 3C13-2 20-.5 20 5Q20 9 10 17"/></svg></span><i></i></footer>
+  </div>
+  <dialog id="zoom" aria-label="头像大图">
+    <form method="dialog"><button class="round" aria-label="关闭头像大图" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+  </dialog>
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
